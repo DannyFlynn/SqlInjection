@@ -4,20 +4,6 @@ import axios from "axios";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const featuredPosts = [
-  {
-    title: "Preventing SQL Injection in 2026",
-    description: "Modern apps still need parameterized queries and strong input handling.",
-  },
-  {
-    title: "Designing clean signup forms",
-    description: "A polished form improves trust and reduces friction.",
-  },
-  {
-    title: "Why secure APIs matter",
-    description: "A web page is only as safe as the backend it calls.",
-  },
-];
 
 export default function Home() {
   const [username, setUsername] = useState("");
