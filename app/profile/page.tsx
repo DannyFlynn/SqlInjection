@@ -1,13 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function ProfilePage() {
   const [username, setUsername] = useState("");
   
- 
 
-  useEffect(() => {
+  const router = useRouter();
+ 
+   useEffect(() => {
+
+
+
+      async function checkSession() {
+
+      const res = await fetch("/api/auth/check");
+
+      if (!res.ok) {
+        router.push("/");
+      }
+
+    }
+
+    checkSession();
+
+
     try {
       const stored = localStorage.getItem("loggedUsername");
       if (stored) {
@@ -20,7 +38,7 @@ export default function ProfilePage() {
     }
 
    
-  }, []);
+  }, [router]);
 
  
   return (
